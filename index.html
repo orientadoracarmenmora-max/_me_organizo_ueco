@@ -209,7 +209,7 @@ function crearLectorTutoria(selector, velocidad, estado, ocupado) {
   return {hablar, detener};
 }
 
-</script></head><body><div class="shell"><header><div class="brand"><small>ORIENTADORA CARMEN MORA</small>Organizo mi tarde</div><button type="button" class="header-home" id="header-home">Portada</button><button type="button" class="listen" id="listen"><img id="listen-pic" alt="">Escuchar</button></header><details class="voice-options" id="voice-options"><summary>Elegir voz y velocidad</summary><div class="voice-controls"><label for="voice-choice">Voz en español<select id="voice-choice"><option value="">Voz automática</option></select></label><label for="voice-speed">Velocidad de lectura<select id="voice-speed"><option value="0.65">Más despacio</option><option value="0.9">Un poco más despacio</option><option value="1" selected>Normal</option><option value="1.1">Un poco más rápido</option></select></label><button type="button" class="soft" id="try-voice">Probar voz</button></div><p id="voice-info">Las voces dependen de este ordenador o pizarra.</p></details><div id="week-display" class="week-display" hidden></div><nav class="days" id="days" aria-label="Día de la semana"></nav><main id="main"></main><p id="status" role="status" aria-live="polite"></p><footer class="footer"><p>© 2026 · Orientadora Carmen Mora</p><details><summary>Opciones y créditos</summary><p>Los planes se guardan por nombre y semana en este navegador. Puedes guardarlos en PDF o imprimirlos para conservar una copia.</p><button type="button" id="reset">Borrar esta semana</button><p>Pictogramas: Sergio Palao · <a href="https://arasaac.org" target="_blank" rel="noopener">ARASAAC</a> · Gobierno de Aragón.<br>Adaptación educativa bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA</a>.</p></details></footer></div><div class="print-only" id="paper"></div>
+</script></head><body><div class="shell"><header><div class="brand"><small>ORIENTADORA CARMEN MORA</small>Organizo mi tarde</div><button type="button" class="header-home" id="header-home">Portada</button><button type="button" class="listen" id="listen"><img id="listen-pic" alt="">Escuchar</button><button type="button" class="soft" id="stop-reading" disabled>Detener</button></header><details class="voice-options" id="voice-options"><summary>Accesibilidad</summary><div class="voice-controls"><label for="voice-choice">Voz en español<select id="voice-choice"><option value="">Voz automática</option></select></label><label for="voice-speed">Velocidad de lectura<select id="voice-speed"><option value="0.65">Más despacio</option><option value="0.9">Un poco más despacio</option><option value="1" selected>Normal</option><option value="1.1">Un poco más rápido</option></select></label><button type="button" class="soft" id="try-voice">Probar voz en esta pantalla</button></div><p id="voice-info">Puedes cambiar la voz y la velocidad para escuchar la pantalla.</p></details><div id="week-display" class="week-display" hidden></div><nav class="days" id="days" aria-label="Día de la semana"></nav><main id="main"></main><p id="status" role="status" aria-live="polite"></p><footer class="footer"><p>© 2026 · Orientadora Carmen Mora</p><details><summary>Opciones y créditos</summary><p>Los planes se guardan por nombre y semana en este navegador. Puedes guardarlos en PDF o imprimirlos para conservar una copia.</p><button type="button" id="reset">Borrar esta semana</button><p>Pictogramas: Sergio Palao · <a href="https://arasaac.org" target="_blank" rel="noopener">ARASAAC</a> · Gobierno de Aragón.<br>Adaptación educativa bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA</a>.</p></details></footer></div><div class="print-only" id="paper"></div>
 <dialog id="bank" aria-labelledby="bank-title"><div class="dialog-head"><h2 id="bank-title">¿Qué hago por la tarde?</h2><button type="button" data-close="bank">Volver</button></div><div id="bank-content"></div></dialog>
 <dialog id="photo-dialog" aria-labelledby="photo-title"><div class="dialog-head"><h2 id="photo-title">Otra actividad</h2><button type="button" data-close="photo-dialog">Volver</button></div><form id="photo-form"><label for="custom-name">Escribo el nombre</label><input id="custom-name" type="text" maxlength="50" required autocomplete="off"><label for="custom-photo">Puedo añadir una foto o un picto</label><input id="custom-photo" type="file" accept="image/png,image/jpeg,image/webp"><p class="upload-note">Elijo una imagen de mi dispositivo.</p><p class="error" id="photo-error" role="alert"></p><div class="actions"><button type="submit" class="primary">Añadir a mi tarde</button></div></form></dialog>
 <dialog id="clock-dialog" aria-labelledby="clock-title"><div class="dialog-head"><h2 id="clock-title">¿A qué hora?</h2><button type="button" data-close="clock-dialog">Volver</button></div><div id="clock-task" class="clock-activity"></div><div class="clock-face"><small>A las</small><output id="clock-value" aria-live="polite">14:00</output></div><div class="clock-controls"><div><p>Hora</p><div class="pair"><button type="button" data-clock="-60" aria-label="Una hora antes">−<small>1 hora</small></button><button type="button" data-clock="60" aria-label="Una hora después">+<small>1 hora</small></button></div></div><div><p>Minutos</p><div class="pair"><button type="button" data-clock="-15" aria-label="Quince minutos antes">−<small>15 min</small></button><button type="button" data-clock="15" aria-label="Quince minutos después">+<small>15 min</small></button></div></div></div><p class="clock-note" id="clock-words">Las 2 de la tarde.</p><p id="clock-error" class="schedule-error" role="alert" hidden></p><div class="actions"><button type="button" class="primary" id="save-clock">Guardar hora</button><button type="button" id="read-clock">Escuchar la hora</button></div></dialog>
@@ -293,12 +293,38 @@ document.getElementById('save-clock').onclick=()=>{const t=week[day].find(x=>x.i
 
 let readingSpeed=1;try{const storedSpeed=Number(localStorage.getItem(KEY+'-speed-normal-v2'));if([.65,.9,1,1.1].includes(storedSpeed))readingSpeed=storedSpeed;else if(storedSpeed===.8)readingSpeed=.65;}catch(e){}
 const speedChoice=document.getElementById('voice-speed');speedChoice.value=String(readingSpeed);speedChoice.addEventListener('change',()=>{const speed=Number(speedChoice.value);if(![.65,.9,1,1.1].includes(speed))return;readingSpeed=speed;try{localStorage.setItem(KEY+'-speed-normal-v2',String(readingSpeed));}catch(e){}lector.detener();announce('Velocidad elegida. Pulsa «Probar voz» para escucharla.');});
-const lector=crearLectorTutoria(document.getElementById('voice-choice'),speedChoice,announce,()=>{});
+const stopButton=document.getElementById('stop-reading');
+const lector=crearLectorTutoria(document.getElementById('voice-choice'),speedChoice,announce,active=>stopButton.disabled=!active);
+stopButton.onclick=()=>{lector.detener();announce('');};
+new MutationObserver(()=>lector.detener()).observe(main,{childList:true});
 function speak(text){lector.hablar([text]);}
 speedChoice.addEventListener('change',()=>lector.detener());
 window.addEventListener('pagehide',()=>lector.detener());
 document.getElementById('try-voice').onclick=()=>document.getElementById('listen').click();
-document.getElementById('read-clock').onclick=()=>speak(clockWords(clockMinutes));document.getElementById('listen').onclick=()=>speak((view==='home'?'Organizo mi tarde. Preparo mis actividades, mis descansos y mis horas. Escribo mi nombre y pulso Comenzar. ':view==='day'?'Mi tarde del '+day+'. ':'Mi semana. ')+(view==='day'?week[day].map(t=>t.name+'. A las '+t.start+(t.duration?'. Durante '+durationText(t):'')).join('. '):view==='home'?'':'Elijo un día para preparar mi tarde.'));
+function spokenDuration(task){
+  if (task.type === 'sleep' || !Number(task.duration)) return '';
+  const total = Number(task.duration);
+  const hours = Math.floor(total / 60);
+  const minutes = total % 60;
+  return [hours && (hours === 1 ? 'una hora' : hours + ' horas'), minutes && (minutes === 1 ? 'un minuto' : minutes + ' minutos')].filter(Boolean).join(' y ');
+}
+function spokenTask(task){
+  const [hour,minute] = task.start.split(':').map(Number);
+  const time = Number.isInteger(hour) && Number.isInteger(minute) ? 'Hora: ' + clockWords(hour*60+minute) : '';
+  const duration = spokenDuration(task);
+  return [task.name + '.', time, duration && 'Duración: ' + duration + '.'].filter(Boolean).join(' ');
+}
+function spokenDay(name){
+  const tasks = week[name].map(spokenTask);
+  return [name + ', ' + dayDate(name) + '.', ...(tasks.length ? tasks : ['Sin preparar.'])].join(' ');
+}
+function currentScreenText(){
+  if (view === 'home') return 'Organizo mi tarde. Preparo mis actividades, mis descansos y mis horas. Escribe tu nombre, elige una semana y pulsa Comenzar. También puedes cargar un horario guardado.';
+  if (view === 'week') return ['Mi semana.', ...DAYS.map(spokenDay)].join(' ');
+  return ['Mi tarde.', spokenDay(day), 'Puedes añadir una actividad o un descanso.'].join(' ');
+}
+document.getElementById('read-clock').onclick=()=>speak(clockWords(clockMinutes));
+document.getElementById('listen').onclick=()=>speak(currentScreenText());
 document.getElementById('listen-pic').src=A.listen;
 document.getElementById('header-home').onclick=()=>{if(view==='home')return;view='home';render();focusHeading();window.scrollTo({top:0,behavior:'auto'});};
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('close',()=>{lector.detener();});
